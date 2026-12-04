@@ -1,0 +1,209 @@
+/* リセット＆ベース設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ポスターやアプリに合わせてここの色を変えると統一感が出ます */
+  --bg-color: #f4f6fb;
+  --text-main: #1e293b;
+  --text-sub: #64748b;
+  --primary-color: #4f46e5;       /* メインカラー（インディゴ系） */
+  --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --card-bg: #ffffff;
+  --border-radius: 16px;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* スマホ幅（最大480px）に中央寄せ */
+.container {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #e0e7ff;
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+/* リンクカード群 */
+.links-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.card {
+  position: relative;
+  display: block;
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 18px 16px;
+  text-decoration: none;
+  color: var(--text-main);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* スマホでタップした時のへこむアニメーション */
+.card:active {
+  transform: scale(0.98);
+}
+
+/* ステップラベル（STEP 1など） */
+.step-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.card-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #f1f5f9;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.text-box {
+  flex: 1;
+}
+
+.text-box h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.text-box p {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+}
+
+.arrow {
+  color: #cbd5e1;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* STEP 1（メインアプリ）の強調スタイル */
+.card-primary {
+  background: var(--primary-gradient);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+.card-primary .step-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card-primary .primary-icon {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.card-primary .text-box p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.card-primary .arrow {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* SNSセクション */
+.sns-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.sns-title {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+}
+
+.sns-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.sns-button:active {
+  transform: scale(0.98);
+}
+
+.instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 4px 12px rgba(220, 39, 67, 0.2);
+}
+
+/* フッター */
+.footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
