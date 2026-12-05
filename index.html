@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>プロフェス | 音楽×自己開示</title>
+  <title>プロフィール│初田美樹</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -18,8 +18,10 @@
       <img class="avatar" src="icon.jpg" alt="初田美樹のアイコン" onerror="this.style.display='none';document.getElementById('avatar-fallback').style.display='flex';">
       <div id="avatar-fallback" class="avatar avatar-fallback" aria-hidden="true"><span>初</span></div>
       <h1 class="name">初田美樹</h1>
-      <p class="bio">ここにプロフィールを書いてください。
-（例）〇〇大学 △△学部 / 音楽推薦と自己開示に関する研究をしています。</p>
+      <p class="bio">清泉女子大学 文学部 地球市民学科 安藤ゼミ3年
+  音楽推薦と他者理解に関する研究をしています。
+  好きなアーティスト：スキマスイッチ / 04 Limited Sazabys
+  趣味：ライブ参戦🎶 / 古着屋巡り🩶</p>
     </header>
 
     <!-- アプリ一覧 -->
@@ -33,6 +35,14 @@
             <p>気分に合わせて音楽をシェア・発見</p>
           </div>
           <i data-lucide="chevron-right" class="arrow"></i>
+        </a> 
+        <a href="https://music-wolf.pages.dev/" target="_blank" rel="noopener noreferrer" class="card card-primary">
+          <div class="icon-box primary-icon"><i data-lucide="music"></i></div>
+          <div class="text-box">
+            <h3>Music Wolf</h3>
+            <p>選んだのは誰？音楽人狼</p>
+          </div>
+          <i data-lucide="chevron-right" class="arrow"></i>
         </a>
         <!-- 追加するアプリがあればここにコピー -->
       </div>
@@ -42,7 +52,7 @@
     <section class="section">
       <h2 class="section-title"><i data-lucide="clipboard-list"></i><span>アンケートフォーム</span></h2>
       <div class="card-list">
-        <a href="#YOUR_GOOGLE_FORM_URL" target="_blank" rel="noopener noreferrer" class="card">
+        <a href="https://forms.gle/LWGqwjgVu751TL9z7" target="_blank" rel="noopener noreferrer" class="card">
           <div class="icon-box"><i data-lucide="clipboard-check"></i></div>
           <div class="text-box">
             <h3>体験後アンケート（約3分）</h3>
@@ -75,23 +85,63 @@
       -->
     </section>
 
+    <!-- Instagram -->
+    <section class="section">
+      <h2 class="section-title"><i data-lucide="instagram"></i><span>Instagram</span></h2>
+      <a href="https://www.instagram.com/_mkl63_/" target="_blank" rel="noopener noreferrer" class="card card-instagram">
+        <div class="icon-box instagram-icon"><i data-lucide="instagram"></i></div>
+        <div class="text-box">
+          <h3>@_mkl63_</h3>
+          <p>Instagramを見る</p>
+        </div>
+        <i data-lucide="external-link" class="arrow"></i>
+      </a>
+    </section>
+
     <!-- コンタクト -->
     <section class="section">
       <h2 class="section-title"><i data-lucide="mail"></i><span>コンタクト</span></h2>
-      <a href="mailto:your-email@example.com" class="card">
-        <div class="icon-box"><i data-lucide="send"></i></div>
+      <button type="button" class="card card-button" id="copy-email" data-email="mikihat1001@coral.seisen-u.ac.jp">
+        <div class="icon-box"><i data-lucide="copy"></i></div>
         <div class="text-box">
-          <h3>メールで連絡する</h3>
-          <p class="email-text">your-email@example.com</p>
+          <h3>メールアドレスをコピー</h3>
+          <p class="email-text">mikihat1001@coral.seisen-u.ac.jp</p>
         </div>
         <i data-lucide="chevron-right" class="arrow"></i>
-      </a>
+      </button>
+      <p class="copy-toast" id="copy-toast" role="status" aria-live="polite"></p>
     </section>
 
     <footer class="footer">
       <p>&copy; 2026 Music &amp; Self-Disclosure Research</p>
     </footer>
   </main>
-  <script>lucide.createIcons();</script>
+  <script>
+    lucide.createIcons();
+    (function () {
+      var btn = document.getElementById('copy-email');
+      var toast = document.getElementById('copy-toast');
+      var timer;
+      btn.addEventListener('click', async function () {
+        var email = btn.getAttribute('data-email');
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (e) {
+          var ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        toast.textContent = 'クリップボードにコピーしました';
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+      });
+    })();
+  </script>
 </body>
 </html>
