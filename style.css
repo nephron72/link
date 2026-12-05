@@ -189,3 +189,94 @@ a.card:active { transform: scale(0.98); }
   color: var(--sub);
   letter-spacing: 0.06em;
 }
+
+/* posters page */
+.container-wide { max-width: 860px; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+.back-link svg { width: 16px; height: 16px; }
+.page-head { text-align: center; margin-bottom: 20px; }
+
+.poster-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.poster-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid rgba(66, 70, 76, 0.07);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(66, 70, 76, 0.05);
+  cursor: pointer;
+}
+.poster-tab-label { font-size: 0.98rem; font-weight: 700; }
+.poster-tab-date { font-family: var(--font-mono); font-size: 0.74rem; color: var(--sub); }
+.poster-tab.active { background: var(--primary-grad); color: #F1F0EC; border: none; }
+.poster-tab.active .poster-tab-date { color: rgba(241, 240, 236, 0.86); }
+
+.poster-panel[hidden] { display: none; }
+.poster-head { text-align: center; margin-bottom: 14px; }
+.poster-head h2 { font-size: 1.05rem; font-weight: 700; line-height: 1.4; margin-bottom: 4px; }
+.poster-head p { font-size: 0.78rem; color: var(--sub); }
+.poster-frame {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 420px;
+  border: 1px solid rgba(66, 70, 76, 0.1);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.poster-viewer {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid rgba(66, 70, 76, 0.1);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(66, 70, 76, 0.12);
+  overflow: hidden;
+}
+.poster-viewer canvas { display: block; width: 100%; height: auto; }
+.poster-viewer:has(.poster-loading) { aspect-ratio: 1 / 1.414; }
+.poster-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  color: var(--sub);
+}
+.poster-actions { display: flex; gap: 10px; max-width: 640px; margin: 14px auto 0; }
+.btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid rgba(66, 70, 76, 0.1);
+  border-radius: 12px;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn-primary { background: var(--primary-grad); color: #F1F0EC; border: none; }

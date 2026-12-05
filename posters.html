@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロフェス ポスター │ miki hatsuda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <main class="container container-wide">
+    <a href="index.html" class="back-link"><i data-lucide="chevron-left"></i><span>プロフィールに戻る</span></a>
+
+    <header class="page-head">
+      <h1 class="name">プロフェス ポスター</h1>
+      <p class="bio">前回と今回のポスターをここで見られます。</p>
+    </header>
+
+    <div class="poster-tabs" role="tablist">
+      <button type="button" class="poster-tab" role="tab" data-poster="1" aria-selected="false">
+        <span class="poster-tab-label">1回目</span>
+        <span class="poster-tab-date">2026/10/17</span>
+      </button>
+      <button type="button" class="poster-tab active" role="tab" data-poster="2" aria-selected="true">
+        <span class="poster-tab-label">2回目</span>
+        <span class="poster-tab-date">2026/12/06</span>
+      </button>
+    </div>
+
+    <section class="poster-panel" id="poster-1" role="tabpanel" hidden>
+      <div class="poster-head">
+        <h2>音楽の好みはどのように形成されるのか</h2>
+        <p>― 経験・性格・音楽聴取行動に着目して ―<br>プロフェス 1回目 / 2026/10/17</p>
+      </div>
+      <div class="poster-viewer" data-src="posters/profes1-20261017.pdf" role="img" aria-label="プロフェス1回目ポスター"><canvas></canvas><p class="poster-loading">読み込み中…</p></div>
+      <div class="poster-actions">
+        <a class="btn btn-primary" href="posters/profes1-20261017.pdf" target="_blank" rel="noopener"><i data-lucide="external-link"></i><span>新しいタブで開く</span></a>
+        <a class="btn" href="posters/profes1-20261017.pdf" download="profes1-20261017.pdf"><i data-lucide="download"></i><span>ダウンロード</span></a>
+      </div>
+    </section>
+
+    <section class="poster-panel" id="poster-2" role="tabpanel">
+      <div class="poster-head">
+        <h2>音楽を通じた推薦欲と他者交流</h2>
+        <p>安藤ゼミ 初田美樹<br>プロフェス 2回目 / 2026/12/06</p>
+      </div>
+      <div class="poster-viewer" data-src="posters/profes2-20261206.pdf" role="img" aria-label="プロフェス2回目ポスター"><canvas></canvas><p class="poster-loading">読み込み中…</p></div>
+      <div class="poster-actions">
+        <a class="btn btn-primary" href="posters/profes2-20261206.pdf" target="_blank" rel="noopener"><i data-lucide="external-link"></i><span>新しいタブで開く</span></a>
+        <a class="btn" href="posters/profes2-20261206.pdf" download="profes2-20261206.pdf"><i data-lucide="download"></i><span>ダウンロード</span></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 Music &amp; Self-Disclosure Research</p>
+    </footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    lucide.createIcons();
+    (function () {
+      var tabs = document.querySelectorAll('.poster-tab');
+      var pdfjs = window.pdfjsLib;
+      if (pdfjs) pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      var docs = {};
+      function renderViewer(viewer) {
+        var canvas = viewer.querySelector('canvas');
+        var loading = viewer.querySelector('.poster-loading');
+        var src = viewer.dataset.src;
+        function fallback() {
+          viewer.innerHTML = '<iframe class="poster-frame" src="' + src + '#view=FitH" title="' + viewer.getAttribute('aria-label') + '"></iframe>';
+        }
+        if (!pdfjs) { fallback(); return; }
+        docs[src] = docs[src] || pdfjs.getDocument(src).promise.then(function (d) { return d.getPage(1); });
+        docs[src].then(function (page) {
+          var width = viewer.clientWidth;
+          if (!width) return;
+          var base = page.getViewport({ scale: 1 });
+          var ratio = Math.min(window.devicePixelRatio || 1, 3) * 1.5;
+          var viewport = page.getViewport({ scale: (width / base.width) * ratio });
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise.then(function () {
+            if (loading) loading.remove();
+            loading = null;
+          });
+        }).catch(fallback);
+      }
+      function renderVisible() {
+        document.querySelectorAll('.poster-panel:not([hidden]) .poster-viewer').forEach(renderViewer);
+      }
+
+      function select(id) {
+        tabs.forEach(function (t) {
+          var on = t.dataset.poster === id;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on);
+        });
+        document.querySelectorAll('.poster-panel').forEach(function (p) {
+          p.hidden = p.id !== 'poster-' + id;
+        });
+        history.replaceState(null, '', '#' + id);
+        renderVisible();
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { select(t.dataset.poster); });
+      });
+      var initial = location.hash.replace('#', '');
+      if (initial === '1' || initial === '2') select(initial); else renderVisible();
+
+      var timer, lastWidth = window.innerWidth;
+      window.addEventListener('resize', function () {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        clearTimeout(timer);
+        timer = setTimeout(renderVisible, 200);
+      });
+    })();
+  </script>
+</body>
+</html>
